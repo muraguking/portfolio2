@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Developer Portfolio | Coding Theme</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a0a;
+            --accent-color: #00ff41;
+            /* Neo-Matrix Green */
+            --secondary-accent: #00d2ff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #e0e0e0;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        code,
+        pre,
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Hero Canvas */
+        #binary-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+        }
+
+        .nav-link {
+            color: var(--text-main) !important;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            min-height: 1.5em;
+        }
+
+        /* Cards and Sections */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--accent-color);
+        }
+
+        /* Skills Terminal */
+        .terminal {
+            background: #1e1e1e;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border: 1px solid #333;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+        }
+
+        .red {
+            background: #ff5f56;
+        }
+
+        .yellow {
+            background: #ffbd2e;
+        }
+
+        .green {
+            background: #27c93f;
+        }
+
+        /* Project Images */
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="binary-canvas"></canvas>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand mono text-white" href="#">&lt;DevPortfolio /&gt;</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container" data-aos="fade-up">
+            <h1 class="mono">Hello, I'm Jeff</h1>
+            <div class="typewriter mono">Software Developer | Problem Solver | Tech Enthusiast</div>
+            <p class="mt-4 lead">Crafting digital experiences with code and creativity.</p>
+            <div class="mt-5">
+                <a href="#projects" class="btn btn-outline-success btn-lg px-4 me-md-2">View Work</a>
+                <a href="#contact" class="btn btn-success btn-lg px-4">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+                        alt="About Me" class="img-fluid rounded-4 shadow-lg border border-success">
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <h2 class="section-title text-start mb-4">About Me</h2>
+                    <p>I am a passionate software developer dedicated to building efficient, scalable, and beautiful
+                        applications. With roots in problem-solving and a love for clean code, I turn complex ideas into
+                        reality.</p>
+                    <p>My journey in tech is driven by curiosity and a constant desire to learn new technologies and
+                        frameworks.</p>
+                    <div class="mt-4">
+                        <div class="glass-card">
+                            <h5 class="mono text-success">Main Focus</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li>✨ Full-stack Web Development</li>
+                                <li>🚀 UI/UX Animations & Interactivity</li>
+                                <li>🏗️ System Architecture</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Technical Arsenal</h2>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="zoom-in">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <div class="mono text-white">
+                            <span class="text-success">$</span> load skills --frontend<br>
+                            <span class="text-info">Loading...</span><br>
+                            > HTML5 / CSS3 / Bootstrap 5<br>
+                            > JavaScript (ES6+) / TypeScript<br>
+                            > React.js / Vue.js<br>
+                            > Responsive Design & Animations
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="zoom-in">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="dot red"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot green"></div>
+                        </div>
+                        <div class="mono text-white">
+                            <span class="text-success">$</span> load skills --backend<br>
+                            <span class="text-info">Loading...</span><br>
+                            > Node.js / Express<br>
+                            > Python / Django<br>
+                            > SQL / NoSQL Databases<br>
+                            > RESTful API Development
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Featured Projects</h2>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bbbda536339a?auto=format&fit=crop&w=600&q=80"
+                            alt="Project 1" class="project-img">
+                        <h4 class="mono text-success">Matrix Dashboard</h4>
+                        <p>A sophisticated data visualization tool with binary aesthetics.</p>
+                        <a href="#" class="btn btn-sm btn-outline-info">View Code</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=600&q=80"
+                            alt="Project 2" class="project-img">
+                        <h4 class="mono text-success">E-commerce Platform</h4>
+                        <p>A full-featured digital storefront with secure payments and high performance.</p>
+                        <a href="#" class="btn btn-sm btn-outline-info">View Project</a>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card">
+                        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&q=80"
+                            alt="Project 3" class="project-img">
+                        <h4 class="mono text-success">AI Powered Applications</h4>
+                        <p>Intelligent digital solutions leveraging machine learning and automation.</p>
+                        <a href="#" class="btn btn-sm btn-outline-info">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6" data-aos="zoom-in">
+                    <div class="glass-card text-center">
+                        <p class="lead">Ready to start your next big project? Let's connect and build something amazing
+                            together.</p>
+                        <div class="mt-4">
+                            <a href="mailto:kingmuragu@gmail.com" class="btn btn-success btn-lg w-100 mb-3">Send
+                                Message</a>
+                            <div class="d-flex justify-content-center gap-3 fs-3 text-success">
+                                <i class="bi bi-github"></i>
+                                <i class="bi bi-linkedin"></i>
+                                <i class="bi bi-twitter"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-white-50 mono">
+            <p>&copy; 2026 Jeff | Built with &lt;3 and Code</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+</body>
+
+</html>
